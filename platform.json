@@ -1,0 +1,15 @@
+{
+  "services": {
+    "snake-game": {
+      "build": {
+        "dockerfile": "./Dockerfile",
+        "context": "."
+      },
+      "hostname": "snake.chrisvouga.dev",
+      "port": 80,
+      "env": {
+        "PORT": "80"
+      }
+    }
+  }
+}
