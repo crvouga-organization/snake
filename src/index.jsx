@@ -276,9 +276,7 @@ const toSnakeMouthClassName = ifElse(
   always("hide"),
 );
 
-const SnakeMouth = (
-  props,
-) => (
+const SnakeMouth = (props) => (
   <g
     {...omit(["directionQueue", "highScore", "snakePositions"], props)}
     className={toSnakeMouthClassName(props)}
@@ -309,9 +307,7 @@ const toSnakeHeadTransform = ({ snakePositions, direction }) =>
    scale(0.85) 
    translate(-0.2)`;
 
-const SnakeHead = (
-  props,
-) => (
+const SnakeHead = (props) => (
   <g
     {...omit(["directionQueue", "highScore", "snakePositions"], props)}
     transform={toSnakeHeadTransform(props)}
@@ -329,9 +325,9 @@ const SnakeHead = (
   </g>
 );
 
-const SnakeBody = (
-  props,
-) => <polyline className="snake-body" points={props.snakePositions} />;
+const SnakeBody = (props) => (
+  <polyline className="snake-body" points={props.snakePositions} />
+);
 
 const Snake = (props) => (
   <g transform="translate(0.5 0.5)">
@@ -365,9 +361,7 @@ const Modal = (state) => (
 const toAppleClassName = ({ _state }) =>
   `apple ${propOr("", _state, { PLAY: "animate-apple" })}`;
 
-const Apple = (
-  { apple: [i, j], _state },
-) => (
+const Apple = ({ apple: [i, j], _state }) => (
   <svg x={i - 1} y={j - 1} width="3" height="3" viewBox="-3 -3 6 6">
     <image
       className={toAppleClassName({ _state })}
